@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Newsreader Variable'; font-weight: 400; font-display: swap; src: url('@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+
+@theme inline {
+  --color-base: var(--base);
+  --color-panel: var(--panel);
+  --color-band: var(--band);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-edge2: var(--edge2);
+  --color-dash: var(--dash);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hi: var(--accent-hi);
+  --color-well: #0d1726;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --breakpoint-nav: 60rem;
+}
+
+/* Dark mode (default) */
+:root {
+  color-scheme: dark;
+  --base: #0b1220; --panel: #101b2b; --band: #0d1625; --line: #243449;
+  --edge: #4a6280; --edge2: #45617f; --dash: #35506d;
+  --ink: #e0e7f0; --soft: #b7c5d5; --muted: #9daec2;
+  --accent: #38a5ef; --accent-hi: #63b9f4;
+}
+/* Light mode: warm cream and light-brown shades */
+:root[data-mode='light'] {
+  color-scheme: light;
+  --base: #f4ede1; --panel: #fbf7f0; --band: #ebe1d0; --line: #d8cbb6;
+  --edge: #b3a084; --edge2: #9a8466; --dash: #bfae94;
+  --ink: #2b2219; --soft: #46392c; --muted: #66574a;
+  --accent: #1b63a1; --accent-hi: #154f82;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--color-base); }
+  body { @apply bg-base text-ink font-sans text-base leading-relaxed antialiased; overflow-x: clip; }
+  h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 400; font-optical-sizing: auto; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  ::selection { background: #38a5ef59; }
+}
+
+/* Soft, still light behind the hero and the closing section */
+:root[data-mode='light'] .ambient-hero {
+  background:
+    linear-gradient(180deg, transparent 66%, var(--color-base) 99%),
+    radial-gradient(30% 44% at 90% 46%, #d9bf98b3, transparent 74%),
+    radial-gradient(34% 56% at 64% 40%, #e6d3b399, transparent 74%),
+    radial-gradient(34% 50% at 98% 84%, #cdb08c8c, transparent 72%),
+    radial-gradient(36% 46% at 4% 4%, #e3d2b5, transparent 72%),
+    #efe5d4;
+}
+:root[data-mode='light'] .ambient-end {
+  background:
+    radial-gradient(46% 80% at 88% 100%, #dcc39f99, transparent 72%),
+    radial-gradient(40% 70% at 30% 110%, #e5d3b580, transparent 72%),
+    var(--color-base);
+}
+.ambient-hero {
+  background:
+    linear-gradient(180deg, transparent 66%, var(--color-base) 99%),
+    radial-gradient(30% 44% at 90% 46%, #1f7480a6, transparent 74%),
+    radial-gradient(34% 56% at 64% 40%, #14566799, transparent 74%),
+    radial-gradient(34% 50% at 98% 84%, #14507a8c, transparent 72%),
+    radial-gradient(36% 46% at 4% 4%, #0f4a5c99, transparent 72%),
+    #08101d;
+}
+.ambient-end {
+  background:
+    radial-gradient(46% 80% at 88% 100%, #14566a73, transparent 72%),
+    radial-gradient(40% 70% at 30% 110%, #123f6b66, transparent 72%),
+    var(--color-base);
+}
+/* Let the shoulders fade into the page at the bottom edge */
+.portrait { mask-image: linear-gradient(180deg, #000 84%, transparent 100%); }
+
+.reveal { transition: opacity 0.7s ease; }
+.reveal-wait { opacity: 0; }
+
+dialog::backdrop { background: #050a13cc; }
+dialog[open] { animation: panel 0.28s ease-out; }
+@keyframes panel { from { opacity: 0; transform: translateX(24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
